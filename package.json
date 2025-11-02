@@ -1,0 +1,60 @@
+{
+    "name": "py-formatter",
+    "displayName": "Python Formatter(YAPF)",
+    "version": "0.0.1",
+    "description": "Format Python files using Google YAPF",
+    "main": "./main.js",
+    "scripts": {},
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "activationEvents": [
+        "onLanguage:python"
+    ],
+    "contributes": {
+        "configuration": {
+            "title": "Python Formatter For Google YAPF",
+            "properties": {
+                "pyFormatter.yapf": {
+                    "type": "string",
+                    "default": "yapf.exe",
+                    "description": "Path to yapf executable"
+                },
+                "pyFormatter.args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "yapf.exe args"
+                }
+            }
+        },
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "pythonFormatter.format",
+                    "when": "resourceLangId == 'python'",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "pythonFormatter.format",
+                "title": "Format Python File with YAPF",
+                "category": "Python Formatter"
+            }
+        ]
+    },
+    "dependencies": {},
+    "publisher": "cml",
+    "repository": {
+        "type": "git",
+        "url": "git@github.com:lnhks/vscode-py-formatter.git"
+    },
+    "license": "MIT",
+    "categories": [
+        "Formatters"
+    ]
+}
